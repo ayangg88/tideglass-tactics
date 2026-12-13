@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tideglass Tactics</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand"><span id="brand-mark">◆</span><div><h1>TIDEGLASS TACTICS</h1><p id="mission-name">Mission 1 · The Sunken Causeway</p></div></div>
+    <div id="objective-box"><span class="label">OBJECTIVE</span><strong id="objective">Defeat all 6 Drowned Court units</strong><span id="round-label">Round 1 · Par 6</span></div>
+    <div id="top-actions">
+      <button id="btn-help" title="Help (H)">? Help</button>
+      <button id="btn-mute" title="Mute (M)">♪ Sound</button>
+      <button id="btn-restart" title="Restart (R)">↻ Restart</button>
+    </div>
+  </header>
+
+  <section id="initiative-wrap" aria-label="Turn order">
+    <span id="initiative-title">TURN<br>ORDER</span>
+    <div id="initiative"></div>
+    <div id="phase-banner">Your move</div>
+  </section>
+
+  <main id="layout">
+    <section id="board-wrap">
+      <canvas id="board" width="840" height="630"></canvas>
+      <div id="board-hint">Click a blue tile to move · click a red enemy to attack · hover for damage preview · Tab cycles targets · Space ends activation</div>
+      <div id="overlay" class="hidden">
+        <div id="overlay-card">
+          <p id="overlay-kicker">THE FLOODED ARCHIPELAGO</p>
+          <h2 id="overlay-title">Tideglass Tactics</h2>
+          <p id="overlay-text">Lead five tidebound heroes across drowned glass reefs. Use cover, high ground and combined abilities to shatter the Drowned Court.</p>
+          <div id="overlay-stats"></div>
+          <button id="overlay-button">▶ Begin Mission</button>
+          <p id="overlay-sub">Mouse + keyboard · H for help · M mute · R restart</p>
+        </div>
+      </div>
+      <div id="help" class="hidden">
+        <button id="help-close">✕ Close (H)</button>
+        <h2>How to play</h2>
+        <p>Units activate one by one in <b>speed order</b> (ribbon above). Each activation gives <b>2 AP</b>: move, attack and abilities each cost 1 AP, in any order. Blue tiles = move, red = attack range, green = heal/buff, amber = special.</p>
+        <div class="help-cols">
+          <div><h3>Your squad</h3><ul>
+            <li><b>W Warden</b> — tank. Shieldwall: adjacent allies are 40% harder to hit.</li>
+            <li><b>L Lancer</b> — pierces 2 enemies in a line at range 2.</li>
+            <li><b>T Tidecaller</b> — Mend heals 7; Surge pushes an enemy 2 tiles.</li>
+            <li><b>S Skirmisher</b> — +4 backstab damage; Dash after attacking.</li>
+            <li><b>A Arbalest</b> — range 5 (min 2); Overwatch reaction shots.</li>
+          </ul></div>
+          <div><h3>Terrain</h3><ul>
+            <li><b>Glass reef / kelp</b> — cover: −25% to be hit. Kelp costs 2 move.</li>
+            <li><b>Beacon</b> — high ground: +1 range, +15% hit.</li>
+            <li><b>Tide pool</b> — heals 2 HP at activation start.</li>
+            <li><b>Deep channel</b> — impassable dark water.</li>
+            <li><b>Flank</b> — attack from behind/side for +15% hit.</li>
+          </ul></div>
+        </div>
+        <p class="keys"><b>Keys:</b> Tab cycle · WASD/arrows cursor · Enter confirm · Space end activation · 1–3 abilities · Esc cancel · R restart · M mute · H help</p>
+      </div>
+    </section>
+
+    <aside id="side">
+      <section id="unit-card" class="panel"></section>
+      <section id="preview" class="panel"></section>
+      <section id="actions" class="panel">
+        <div id="ability-row"></div>
+        <div id="action-row">
+          <button id="btn-undo">↩ Undo move</button>
+          <button id="btn-end" class="primary">End activation ⏭ <small>Space</small></button>
+        </div>
+      </section>
+      <section id="legend" class="panel">
+        <h3>TERRAIN</h3>
+        <div class="legend-grid">
+          <span><i class="sw shallow"></i>Shallows</span><span><i class="sw reef"></i>Reef −25% hit</span>
+          <span><i class="sw kelp"></i>Kelp cover·2 mv</span><span><i class="sw deep"></i>Deep ✕</span>
+          <span><i class="sw beacon"></i>Beacon +rng</span><span><i class="sw pool"></i>Pool +2 HP</span>
+        </div>
+      </section>
+      <section id="log-panel" class="panel"><h3>COMBAT LOG</h3><div id="log"></div></section>
+    </aside>
+  </main>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
